@@ -456,7 +456,7 @@ def extract_data_and_convert_to_df_national_level(
         str3 = str2.replace("~row_position~", key[-3:])
         source_url_new = str3.replace("~api_naming_convention~", api_naming_convention)
         try:
-            r = requests.get(source_url_new, stream=True, verify=False, timeout=200)
+            r = requests.get(source_url_new, stream=True, timeout=200)
             if r.status_code == 200:
                 logging.info("Data source valid for at least one entity")
                 flag = 1
@@ -505,7 +505,7 @@ def extract_data_and_convert_to_df_state_level(
             str4 = str3.replace("~api_naming_convention~", api_naming_convention)
             source_url_new = str4.replace("~state_code~", sc)
             try:
-                r = requests.get(source_url_new, stream=True, verify=False, timeout=200)
+                r = requests.get(source_url_new, stream=True, timeout=200)
                 if r.status_code == 200:
                     logging.info("Data source valid for at least one entity")
                     flag = 1
